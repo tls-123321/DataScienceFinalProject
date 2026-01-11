@@ -1,0 +1,106 @@
+HOUSING PRICE PREDICTION - MODEL PERFORMANCE REPORT
+MODELS EVALUATED:
+1. Linear Regression (Baseline)
+2. Lasso Regression (L1 Regularization, alpha=1000)
+3. Ridge Regression (L2 Regularization, alpha=1000)
+4. Decision Tree Regressor (Non-linear model)
+
+DETAILED PERFORMANCE METRICS
+1. LINEAR REGRESSION
+   Training Performance:
+      R^2 Score: 0.666623 (66.66% variance explained)
+      RMSE:     803,877.45
+      MAE:      620,518.43
+
+   Test Performance:
+      R^2 Score: 0.710752 (71.08% variance explained)
+      RMSE:     832,192.36
+      MAE:      643,056.57
+
+   Overfitting Analysis:
+      R^2 Difference (Train - Test): -0.044129
+      Status: Good generalization
+
+   Top 5 Most Important Features:
+      bath_bed_ratio      : 1848068.2423
+      bathrooms           : 854284.1736
+      bedrooms            : 516317.9553
+      stories             : 436124.4945
+      airconditioning     : 391503.7087
+
+2. LASSO REGRESSION
+   Training Performance:
+      R^2 Score: 0.665808 (66.58% variance explained)
+      RMSE:     804,859.76
+      MAE:      620,638.31
+
+   Test Performance:
+      R^2 Score: 0.713098 (71.31% variance explained)
+      RMSE:     828,810.43
+      MAE:      636,237.42
+
+   Overfitting Analysis:
+      R^2 Difference (Train - Test): -0.047290
+      Status: Good generalization
+
+   Top 5 Most Important Features:
+      bathrooms           : 868109.5172
+      bath_bed_ratio      : 853124.1392
+      airconditioning     : 441610.6589
+      stories             : 437479.3921
+      hotwaterheating     : 245936.8754
+
+3. RIDGE REGRESSION
+   Training Performance:
+      R^2 Score: 0.646748 (64.67% variance explained)
+      RMSE:     827,492.91
+      MAE:      643,011.74
+
+   Test Performance:
+      R^2 Score: 0.682094 (68.21% variance explained)
+      RMSE:     872,444.23
+      MAE:      656,636.03
+
+   Overfitting Analysis:
+      R^2 Difference (Train - Test): -0.035346
+      Status: Good generalization
+
+   Top 5 Most Important Features:
+      stories             : 354231.8014
+      luxury_score        : 253379.5963
+      airconditioning     : 203567.9075
+      total_rooms         : 186121.4637
+      bathrooms           : 183974.6860
+
+4. DECISION TREE REGRESSOR
+   Training Performance:
+      R^2 Score: 0.718476 (71.85% variance explained)
+      RMSE:     738,720.17
+      MAE:      583,871.94
+
+   Test Performance:
+      R^2 Score: 0.643597 (64.36% variance explained)
+      RMSE:     923,760.28
+      MAE:      689,370.32
+
+   Overfitting Analysis:
+      R^2 Difference (Train - Test): 0.074879
+      Status: Moderate overfitting
+
+   Top 5 Most Important Features:
+      area                :     0.4623
+      luxury_score        :     0.1913
+      stories             :     0.1880
+      bath_bed_ratio      :     0.0525
+      airconditioning     :     0.0247
+
+MODEL RANKING (by Test R^2 Score)
+I Rank 1: Lasso Regression          | Test R^2: 0.713098 | Test RMSE:   828,810.43
+II Rank 2: Linear Regression         | Test R^2: 0.710752 | Test RMSE:   832,192.36
+III Rank 3: Ridge Regression          | Test R^2: 0.682094 | Test RMSE:   872,444.23
+   Rank 4: Decision Tree             | Test R^2: 0.643597 | Test RMSE:   923,760.28
+BEST MODEL SELECTION
+Best Model: Lasso Regression
+Test R^2 Score: 0.713098 (71.31% variance explained)
+Test RMSE: 828,810.43
+Test MAE: 636,237.42
